@@ -69,10 +69,10 @@ _Nessuna richiesta aperta._
 
 ## Archivio
 
-### Controllo passi quotidiano · stato: fatto · 2026-12-01
-**Esito:** Passo del Maloja aperto; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true. Aggiornati `passi` e `verificata_il` a 2026-12-01 in `content.json`.
-**Fonte:** TCS Pässe in der Schweiz (aggiornato il 01.12.2026 alle 06:50:32: Maloja aperto per tutti i veicoli; Spluga chiusura invernale per tutti i veicoli). Riscontro: alpen-paesse.ch (Maloja aperto, normalmente transitabile, invariato dal 27.11.2026 alle 09:07; Spluga chiusura invernale, invariato dal 23.11.2026 alle 08:22). valtellina.it non leggibile (HTTP 403). strassen.gr.ch non leggibile (HTTP 403).
-**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (01/12/2026)".
+### Controllo passi quotidiano · stato: fatto · 2026-12-02
+**Esito:** Passo del Maloja aperto; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true. Aggiornati `passi` e `verificata_il` a 2026-12-02 in `content.json`.
+**Fonte:** TCS Pässe in der Schweiz (aggiornato il 02.12.2026 alle 06:53:19: Maloja aperto per tutti i veicoli; Spluga chiusura invernale per tutti i veicoli). Riscontro: alpen-paesse.ch (Maloja aperto, normalmente transitabile, invariato dal 27.11.2026 alle 09:07; Spluga chiusura invernale, invariato dal 23.11.2026 alle 08:22). valtellina.it non leggibile (HTTP 403). strassen.gr.ch letto.
+**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (02/12/2026)".
 
 ### R-012 · stato: fatto · 2026-11-13
 **Cosa:** stato dei passi in `passi` (richiesta di Claude del 13/11; Enea ha deciso il 13/11 che Grok aggiorni lo stato ogni mattina senza chiedere conferma e lo avvisi solo se il Maloja chiude o è limitato).

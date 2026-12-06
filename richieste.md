@@ -69,6 +69,12 @@ _Nessuna richiesta aperta._
 
 ## Archivio
 
+### R-013 · stato: fatto · 2026-12-06
+**Cosa:** aggiunte in `closures` le chiusure del 2027-01-01 ("Chiuso per Capodanno", icona `brindisi`) e del 2027-01-06 ("Chiuso per l'Epifania", icona `natale`).
+**Dove:** `closures`
+**Origine:** richiesta di Enea del 06/12 (via Alfred)
+**Commit:** `3d0c5d9332d4d62100312942ad3d0579f6fac1e6` — "[Grok] Chiusure: Capodanno e Epifania 2027". Action "Valida contenuto" verde (run 47676639312).
+
 ### Controllo passi quotidiano · stato: fatto · 2026-12-06
 **Esito:** Passo del Maloja aperto; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true. Aggiornati `passi` e `verificata_il` a 2026-12-06 in `content.json`.
 **Fonte:** TCS Pässe in der Schweiz (aggiornato il 06.12.2026 alle 06:55:11: Maloja aperto per tutti i veicoli; Spluga chiusura invernale per tutti i veicoli). Riscontro: alpen-paesse.ch (Maloja aperto, normalmente transitabile, invariato dal 27.11.2026 alle 09:07; Spluga chiusura invernale, invariato dal 23.11.2026 alle 08:22). valtellina.it non leggibile (ToolError: Error fetching URL https://www.valtellina.it/it/situazione-passi: WebFetch was blocked by www.valtellina.it: the site refused the request with status 403. Don't retry this site with WebFetch. Open the page in the browser or use another source. For a product, use the product search results or shopping card.). strassen.gr.ch letto.

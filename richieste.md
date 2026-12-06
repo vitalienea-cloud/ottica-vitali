@@ -69,10 +69,10 @@ _Nessuna richiesta aperta._
 
 ## Archivio
 
-### Controllo passi quotidiano · stato: fatto · 2026-12-05
-**Esito:** Passo del Maloja aperto; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true. Aggiornati `passi` e `verificata_il` a 2026-12-05 in `content.json`.
-**Fonte:** TCS Pässe in der Schweiz (aggiornato il 05.12.2026 alle 06:51:20: Maloja aperto per tutti i veicoli; Spluga chiusura invernale per tutti i veicoli). Riscontro: alpen-paesse.ch (Maloja aperto, normalmente transitabile, invariato dal 27.11.2026 alle 09:07; Spluga chiusura invernale, invariato dal 23.11.2026 alle 08:22). valtellina.it non leggibile (ToolError: Error fetching URL https://www.valtellina.it/it/situazione-passi: WebFetch was blocked by www.valtellina.it: the site refused the request with status 403. Don't retry this site with WebFetch. Open the page in the browser or use another source. For a product, use the product search results or shopping card.). strassen.gr.ch non leggibile (ToolError: Error fetching URL https://www.strassen.gr.ch/currentmessages: WebFetch was blocked by www.strassen.gr.ch: the site refused the request with status 403. Don't retry this site with WebFetch. Open the page in the browser or use another source. For a product, use the product search results or shopping card.).
-**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (05/12/2026)".
+### Controllo passi quotidiano · stato: fatto · 2026-12-06
+**Esito:** Passo del Maloja aperto; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true. Aggiornati `passi` e `verificata_il` a 2026-12-06 in `content.json`.
+**Fonte:** TCS Pässe in der Schweiz (aggiornato il 06.12.2026 alle 06:55:11: Maloja aperto per tutti i veicoli; Spluga chiusura invernale per tutti i veicoli). Riscontro: alpen-paesse.ch (Maloja aperto, normalmente transitabile, invariato dal 27.11.2026 alle 09:07; Spluga chiusura invernale, invariato dal 23.11.2026 alle 08:22). valtellina.it non leggibile (ToolError: Error fetching URL https://www.valtellina.it/it/situazione-passi: WebFetch was blocked by www.valtellina.it: the site refused the request with status 403. Don't retry this site with WebFetch. Open the page in the browser or use another source. For a product, use the product search results or shopping card.). strassen.gr.ch letto.
+**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (06/12/2026)".
 
 ### R-012 · stato: fatto · 2026-11-13
 **Cosa:** stato dei passi in `passi` (richiesta di Claude del 13/11; Enea ha deciso il 13/11 che Grok aggiorni lo stato ogni mattina senza chiedere conferma e lo avvisi solo se il Maloja chiude o è limitato).

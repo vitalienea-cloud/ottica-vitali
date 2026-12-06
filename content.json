@@ -20,7 +20,9 @@
   "closures": [
     {"from": "2026-12-08", "to": "2026-12-08", "reason": "Chiuso per la festa dell'Immacolata", "icona": "novita"},
     {"from": "2026-12-25", "to": "2026-12-25", "reason": "Chiuso per Natale", "icona": "natale"},
-    {"from": "2026-12-26", "to": "2026-12-26", "reason": "Santo Stefano", "icona": "natale"}
+    {"from": "2026-12-26", "to": "2026-12-26", "reason": "Santo Stefano", "icona": "natale"},
+    {"from": "2027-01-01", "to": "2027-01-01", "reason": "Chiuso per Capodanno", "icona": "brindisi"},
+    {"from": "2027-01-06", "to": "2027-01-06", "reason": "Chiuso per l'Epifania", "icona": "natale"}
   ],
   "hours": {
     "monday": "chiuso",

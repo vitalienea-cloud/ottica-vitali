@@ -69,6 +69,13 @@ _Nessuna richiesta aperta._
 
 ## Archivio
 
+### R-014 · stato: fatto · 2026-12-09
+**Cosa:** in `exceptions` aggiunto il 2026-12-28 ("Lunedì aperti: 9:00–12:30 e 16:00–19:30", icona `orologio`). In `closures` la voce del 2027-01-01 ("Chiuso per Capodanno", icona `brindisi`) è sostituita da 2026-12-30 → 2027-01-02 ("Chiuso per le festività di fine anno", icona `natale`). Restano invariate le chiusure 2026-12-08, 2026-12-25, 2026-12-26, 2027-01-06 e l'eccezione 2026-12-24.
+**Dove:** `exceptions`, `closures`
+**Origine:** richiesta di Enea del 09/12
+**Google Business Profile:** stessi orari speciali aggiunti sulla scheda (28/12 aperto 9:00–12:30 e 16:00–19:30; 30/12, 31/12 e 2/1 chiusi; 1/1 già chiuso).
+**Commit:** `62898f266d49f10d8a640013d5cf14499a93aaea` — "[Grok] Orari: aperto lun 28/12, chiuso 30/12–2/1". Action "Valida contenuto" verde (run 48265075858).
+
 ### R-013 · stato: fatto · 2026-12-06
 **Cosa:** aggiunte in `closures` le chiusure del 2027-01-01 ("Chiuso per Capodanno", icona `brindisi`) e del 2027-01-06 ("Chiuso per l'Epifania", icona `natale`).
 **Dove:** `closures`

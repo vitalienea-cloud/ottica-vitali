@@ -21,7 +21,7 @@
     {"from": "2026-12-08", "to": "2026-12-08", "reason": "Chiuso per la festa dell'Immacolata", "icona": "novita"},
     {"from": "2026-12-25", "to": "2026-12-25", "reason": "Chiuso per Natale", "icona": "natale"},
     {"from": "2026-12-26", "to": "2026-12-26", "reason": "Santo Stefano", "icona": "natale"},
-    {"from": "2027-01-01", "to": "2027-01-01", "reason": "Chiuso per Capodanno", "icona": "brindisi"},
+    {"from": "2026-12-30", "to": "2027-01-02", "reason": "Chiuso per le festività di fine anno", "icona": "natale"},
     {"from": "2027-01-06", "to": "2027-01-06", "reason": "Chiuso per l'Epifania", "icona": "natale"}
   ],
   "hours": {
@@ -35,7 +35,8 @@
   },
   "exceptions": [
     {"date": "2026-10-31", "text": "aperti solo dalle 9:00 alle 12:00"},
-    {"date": "2026-12-24", "text": "Vigilia di Natale: aperti dalle 9:00 alle 14:30", "icona": "orologio"}
+    {"date": "2026-12-24", "text": "Vigilia di Natale: aperti dalle 9:00 alle 14:30", "icona": "orologio"},
+    {"date": "2026-12-28", "text": "Lunedì aperti: 9:00–12:30 e 16:00–19:30", "icona": "orologio"}
   ],
   "social": [
     {"network": "Instagram", "date": "2026-10-17", "title": "Gel antiappannante", "text": "Gel antiappannante + microfibra per tutti i tipi di lenti. Senza alcool. Non rovina i trattamenti. Euro 13,00", "url": "https://www.instagram.com/p/Demws7FDXOM/", "icona": "antiappannante"}

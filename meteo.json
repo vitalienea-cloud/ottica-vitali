@@ -1,20 +1,20 @@
 {
-  "aggiornato": "2026-12-17T23:40:40Z",
+  "aggiornato": "2026-12-18T05:35:27Z",
   "cielo": "pioggia",
-  "temp_c": 7.9,
+  "temp_c": 6.4,
   "vento_kmh": 9,
   "simbolo": "heavyrain",
   "maloja": {
     "cielo": "neve",
     "temp_c": -0.6,
-    "vento_kmh": 8,
+    "vento_kmh": 10,
     "simbolo": "heavysnow"
   },
   "spluga": {
     "cielo": "neve",
-    "temp_c": -2.5,
-    "vento_kmh": 12,
-    "simbolo": "heavysnow"
+    "temp_c": -3.3,
+    "vento_kmh": 18,
+    "simbolo": "snow"
   },
   "fonte": "MET Norway (CC BY 4.0)"
 }

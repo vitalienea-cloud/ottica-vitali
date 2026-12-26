@@ -1,20 +1,20 @@
 {
-  "aggiornato": "2026-12-26T02:24:49Z",
-  "cielo": "nebbia",
-  "temp_c": 9.4,
-  "vento_kmh": 12,
-  "simbolo": "fog",
+  "aggiornato": "2026-12-26T10:15:23Z",
+  "cielo": "sereno",
+  "temp_c": 11.1,
+  "vento_kmh": 9,
+  "simbolo": "partlycloudy_day",
   "maloja": {
-    "cielo": "nebbia",
-    "temp_c": 1.0,
-    "vento_kmh": 9,
-    "simbolo": "fog"
+    "cielo": "sereno",
+    "temp_c": 2.5,
+    "vento_kmh": 5,
+    "simbolo": "partlycloudy_day"
   },
   "spluga": {
-    "cielo": "nebbia",
-    "temp_c": -1.9,
-    "vento_kmh": 14,
-    "simbolo": "fog"
+    "cielo": "sereno",
+    "temp_c": 1.4,
+    "vento_kmh": 9,
+    "simbolo": "partlycloudy_day"
   },
   "fonte": "MET Norway (CC BY 4.0)"
 }

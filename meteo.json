@@ -1,20 +1,20 @@
 {
-  "aggiornato": "2026-12-27T00:55:19Z",
+  "aggiornato": "2026-12-27T07:22:00Z",
   "cielo": "sereno",
-  "temp_c": 5.9,
-  "vento_kmh": 4,
-  "simbolo": "fair_night",
+  "temp_c": 4.3,
+  "vento_kmh": 9,
+  "simbolo": "partlycloudy_day",
   "maloja": {
     "cielo": "sereno",
-    "temp_c": 2.9,
-    "vento_kmh": 2,
-    "simbolo": "fair_night"
+    "temp_c": -3.7,
+    "vento_kmh": 5,
+    "simbolo": "partlycloudy_day"
   },
   "spluga": {
-    "cielo": "sereno",
-    "temp_c": 0.0,
-    "vento_kmh": 5,
-    "simbolo": "partlycloudy_night"
+    "cielo": "nuvoloso",
+    "temp_c": -6.7,
+    "vento_kmh": 9,
+    "simbolo": "cloudy"
   },
   "fonte": "MET Norway (CC BY 4.0)"
 }

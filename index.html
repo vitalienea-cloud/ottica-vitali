@@ -245,6 +245,34 @@ html[data-fx="off"] #vista img{transition:none}
 .ck-w .chip svg{width:22px;height:22px}
 .pb{position:absolute;left:0;top:0;width:max-content;max-width:47vw;pointer-events:auto}
 .pb:empty{display:none}
+
+/* ===== Capodanno: pillola 24 h, conto alla rovescia finale, fuochi d'artificio ===== */
+.ny-pill{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:14;display:flex;gap:10px;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(10,14,40,.84);border:1.5px solid #ffd24a;box-shadow:0 0 22px rgba(255,210,74,.35);color:#fff;font-weight:700;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ny-pill[hidden]{display:none}
+.ny-pill .ny-l{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#ff9be9}
+.ny-pill b{font-variant-numeric:tabular-nums;color:#ffd24a;font-size:1.25rem;letter-spacing:.04em}
+.ny-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,rgba(30,12,80,.88),rgba(2,5,18,.95));transition:opacity 1.6s ease,background 1.2s ease;overflow:hidden}
+.ny-ov[hidden]{display:none}.ny-ov.boom{background:radial-gradient(ellipse at 50% 55%,rgba(30,12,80,.22),rgba(2,5,18,.6))}.ny-ov.out{opacity:0;pointer-events:none}
+.ny-ov canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny-c{position:relative;z-index:1;text-align:center;pointer-events:none;padding:0 4vw;transition:transform 1.8s ease,opacity 1.8s ease}.ny-ov.sm .ny-c{transform:translateY(-27vh) scale(.42);opacity:.9}
+.ny-s{font-size:clamp(1rem,3.4vw,2.2rem);letter-spacing:.34em;text-transform:uppercase;color:#cfe8ff;font-weight:700;text-shadow:0 0 14px rgba(120,200,255,.8);margin:0}
+.ny-n{font-weight:900;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 8%,#ffd24a 42%,#ff2bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,79,224,.8)) drop-shadow(0 0 56px rgba(255,210,74,.5))}
+.ny-n.pop{animation:nyp .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes nyp{0%{transform:scale(1.55);opacity:0}22%{opacity:1}100%{transform:scale(1)}}
+.ny-n.yr{background:linear-gradient(180deg,#fff 5%,#3dffb0 40%,#19c8f5 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(25,200,245,.85)) drop-shadow(0 0 60px rgba(61,255,176,.5));animation:nyy 1.4s cubic-bezier(.15,1.2,.3,1)}
+@keyframes nyy{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.ny-g{font-size:clamp(1.6rem,6vw,4.4rem);font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 0 18px #ff2bd6,0 0 44px #ff2bd6;margin:.15em 0 0;animation:nyg 1.2s .4s both}
+.ny-g2{font-size:clamp(.9rem,2.4vw,1.5rem);color:#cfe8ff;letter-spacing:.2em;text-transform:uppercase;margin:.5em 0 0;animation:nyg 1.2s .9s both}
+@keyframes nyg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ny-r{position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:4px solid rgba(255,210,74,.9);box-shadow:0 0 30px rgba(255,79,224,.8),inset 0 0 30px rgba(255,79,224,.6);opacity:0;pointer-events:none}
+.ny-r.go{animation:nyr 1s ease-out}
+@keyframes nyr{0%{transform:scale(.3);opacity:.9}100%{transform:scale(4.4);opacity:0}}
+.ny-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.ny-fl.go{animation:nyf .9s ease-out}
+@keyframes nyf{0%{opacity:.85}100%{opacity:0}}
+.ny-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(10,14,40,.6);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.ny-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:700px){.ny-pill{left:8px;transform:none;top:auto;bottom:calc(var(--tkh,51px) + 10px + env(safe-area-inset-bottom,0px));padding:6px 12px;gap:8px}.ny-pill b{font-size:1.05rem}.ny-pill .ny-l{font-size:.62rem}}
+@media (prefers-reduced-motion:reduce){.ny-n.pop,.ny-n.yr,.ny-g,.ny-g2,.ny-r.go,.ny-fl.go{animation:none}.ny-ov canvas{display:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;list-style:none}
 :root{--tkh:0px}
 html.has-tk{--tkh:57px}
@@ -1137,13 +1165,78 @@ const ticker = D => { const bar = document.getElementById("tk"), t = document.ge
   A("events").filter(e => (isD(e.date) && e.date >= today) || (!e.date && e.prossimamente === true)).sort((a, b) => (a.date || "9") < (b.date || "9") ? -1 : 1).forEach(e => it.push({k: e.date ? "Evento" : "Prossimamente", t: (e.date ? sh(e.date) + ": " : "") + (e.title || ""), h: "#eventi", c: "#3dffb0"}));
   A("news").filter(n => isD(n.date) && n.date <= today && n.title).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 3).forEach(n => it.push({k: "Notizia", t: n.title, h: "#notizie", c: "#19c8f5"}));
   A("social").filter(p => isD(p.date) && p.date <= today && p.title).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 2).forEach(p => it.push({k: p.network || "Post", t: p.title, h: "#social", c: "#ff4fe0"}));
+  try { const n = NY.item(); if (n) it.unshift(n); } catch (e) {}
   const li = it.filter(x => x.t && x.t.replace(/[:\s]/g, ""));
   if (!li.length) { bar.hidden = true; document.documentElement.classList.remove("has-tk"); return; }
-  const one = '<a href="#home"><b style="--c:#ff4fe0">Ottica Vitali Chiavenna</b></a>' + li.map(x => '<span class="sp" aria-hidden="true">◆</span><a href="' + x.h + '"><b style="--c:' + x.c + '">' + esc(x.k) + "</b>" + esc(x.t) + "</a>").join("") + '<span class="sp" aria-hidden="true">◆</span>';
-  t.innerHTML = one + one; document.getElementById("tk-sr").innerHTML = li.map(x => "<li>" + esc(x.k + ": " + x.t) + "</li>").join("");
+  const one = '<a href="#home"><b style="--c:#ff4fe0">Ottica Vitali Chiavenna</b></a>' + li.map(x => '<span class="sp" aria-hidden="true">◆</span><a href="' + x.h + '"><b style="--c:' + x.c + '">' + esc(x.k) + "</b>" + (x.raw ? x.t : esc(x.t)) + "</a>").join("") + '<span class="sp" aria-hidden="true">◆</span>';
+  t.innerHTML = one + one; document.getElementById("tk-sr").innerHTML = li.map(x => "<li>" + esc(x.k + ": " + (x.st || x.t)) + "</li>").join("");
   bar.hidden = false; document.documentElement.classList.add("has-tk"); const txtLen = li.reduce((n, x) => n + x.t.length + x.k.length + 6, 24); t.style.setProperty("--tkd", Math.max(30, Math.round(txtLen * .22)) + "s");
   const p = document.getElementById("tk-p"); if (p && !p._b) { p._b = 1; p.addEventListener("click", () => { const on = bar.classList.toggle("paused"); p.setAttribute("aria-pressed", on); p.setAttribute("aria-label", on ? "Riprendi le notizie scorrevoli" : "Metti in pausa le notizie scorrevoli"); }); }
   try { vistaFit(); } catch (e) {} };
+/* Capodanno: ultime 24 ore = pillola con ore:minuti:secondi (anche nella barra notizie); ultimi 60 secondi = numeri giganti al centro;
+   allo scoccare della mezzanotte (Italia, UTC+1) fuochi d'artificio e "Buon <anno>". Prova: aggiungi ?capodanno=30 all'indirizzo
+   (mancano 30 secondi), ?capodanno=-5 (5 secondi dopo), ?capodanno=7200 (2 ore). */
+const NY = (() => {
+  const q = new URLSearchParams(location.search).get("capodanno"), real = Date.now(), yr = new Date(real).getFullYear(), at = y => Date.parse(y + "-01-01T00:00:00+01:00"),
+    tgt = real - at(yr) < 12 * 3600e3 ? at(yr) : at(yr + 1), year = tgt === at(yr) ? yr : yr + 1, sim = q !== null && q.trim() !== "" && Number.isFinite(+q) ? +q : null, off = sim === null ? 0 : tgt - real - sim * 1000,
+    now = () => Date.now() + off, reduce = matchMedia("(prefers-reduced-motion:reduce)").matches, p2 = n => String(n).padStart(2, "0");
+  let ph = "off", dismissed = false, pill, ov, cv, nEl, sEl, gEl, g2El, rEl, flEl, live, last = -1, timer = 0, boomAt = 0, pillTxt = "";
+  const fmt = T => { const s = Math.max(0, Math.ceil(T / 1000)); return p2(Math.floor(s / 3600)) + ":" + p2(Math.floor(s % 3600 / 60)) + ":" + p2(s % 60); };
+  const phase = T => T > 86400e3 || T < -12 * 3600e3 ? "off" : T > 60e3 ? "pill" : T > 0 ? "final" : T > -45e3 ? "boom" : "after";
+  function build() { if (pill) return;
+    pill = document.createElement("div"); pill.className = "ny-pill"; pill.hidden = true; pill.innerHTML = '<span class="ny-l"></span><b></b>'; document.body.appendChild(pill);
+    ov = document.createElement("div"); ov.className = "ny-ov"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Conto alla rovescia per il nuovo anno");
+    ov.innerHTML = '<canvas></canvas><div class="ny-fl"></div><div class="ny-r"></div><div class="ny-c"><p class="ny-s"></p><div class="ny-n"></div><p class="ny-g"></p><p class="ny-g2"></p></div><button type="button" class="ny-x" aria-label="Chiudi">×</button><div class="sr-only" aria-live="polite"></div>';
+    document.body.appendChild(ov); cv = ov.querySelector("canvas"); nEl = ov.querySelector(".ny-n"); sEl = ov.querySelector(".ny-s"); gEl = ov.querySelector(".ny-g"); g2El = ov.querySelector(".ny-g2"); rEl = ov.querySelector(".ny-r"); flEl = ov.querySelector(".ny-fl"); live = ov.querySelector("[aria-live]");
+    ov.querySelector(".ny-x").addEventListener("click", close); addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) close(); }); addEventListener("resize", () => { fit(); sizeCv(); }); }
+  function close() { dismissed = true; FW.stop(); ov.hidden = true; }
+  const restart = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  function fit() { if (!nEl || ov.hidden) return; const d = nEl.textContent.length || 1; nEl.style.fontSize = Math.round(Math.min(innerWidth * .9 / (d * .62), innerHeight * (ph === "boom" ? .5 : .6))) + "px"; }
+  function sizeCv() { if (cv) FW.size(cv); }
+  function render(T) { const p = phase(T);
+    if (p !== ph) { const was = ph; ph = p; if (p === "boom" && was !== "boom") boomAt = now(); try { document.dispatchEvent(new CustomEvent("ny-phase")); } catch (e) {} }
+    if (p === "off") { if (pill) { pill.hidden = true; ov.hidden = true; } return; }
+    build();
+    if (p === "pill" || p === "final") { pillTxt = fmt(T); pill.querySelector(".ny-l").textContent = "Capodanno " + year; pill.querySelector("b").textContent = pillTxt; pill.hidden = false; document.querySelectorAll(".tk-ny").forEach(e => { e.textContent = pillTxt; }); }
+    else { pill.querySelector(".ny-l").textContent = "★ Buon"; pill.querySelector("b").textContent = year + " ★"; pill.hidden = false; }
+    if (p === "pill") { if (!ov.hidden) ov.hidden = true; return; }
+    if (p === "after") { if (!ov.hidden && !ov.classList.contains("out")) { ov.classList.add("out"); setTimeout(() => { ov.hidden = true; FW.stop(); }, 1700); } return; }
+    if (dismissed) return;
+    if (ov.hidden) { ov.hidden = false; ov.classList.remove("out"); sizeCv(); }
+    if (p === "final") { const n = Math.ceil(T / 1000); ov.classList.remove("boom", "sm"); nEl.classList.remove("yr");
+      if (n !== last) { last = n; nEl.textContent = n; sEl.textContent = n > 10 ? "Mancano " + n + " secondi" : n > 3 ? "Preparatevi…" : "Tre… due… uno…"; gEl.textContent = g2El.textContent = ""; fit();
+        if (!reduce) { restart(nEl, "pop"); if (n <= 10) restart(rEl, "go"); } if (n === 60 || n === 30 || n === 10 || n <= 5) live.textContent = "Mancano " + n + " secondi al " + year; } }
+    else if (last === -2) { if (now() - boomAt > 6000) ov.classList.add("sm"); }
+    else if (last !== -2) { last = -2; ov.classList.add("boom"); nEl.className = "ny-n yr"; nEl.textContent = year; sEl.textContent = ""; gEl.textContent = "Buon anno!"; g2El.textContent = "Da Ottica Vitali Chiavenna"; fit(); live.textContent = "Buon " + year + " da Ottica Vitali Chiavenna!"; if (!reduce) { restart(flEl, "go"); FW.start(); } } }
+  function tick() { const T = tgt - now(); try { render(T); } catch (e) { console.error(e); }
+    const nx = T > 86400e3 + 60e3 ? Math.min(600e3, T - 86400e3 - 5e3) : T < -12 * 3600e3 ? 0 : 1000 - (Date.now() % 1000); if (nx > 0) timer = setTimeout(tick, Math.max(200, nx)); }
+  /* fuochi d'artificio su canvas: razzi che salgono, esplosioni di tre tipi, scie con dissolvenza */
+  const FW = (() => { let ctx, W = 0, H = 0, dpr = 1, parts = [], rk = [], raf = 0, t0 = 0, lt = 0, nextL = 0, on = false;
+    const COL = [[25, 200, 245], [255, 79, 224], [255, 210, 74], [61, 255, 176], [255, 120, 90], [170, 140, 255], [255, 255, 255]], R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+    function size(c) { ctx = c.getContext("2d"); dpr = Math.min(2, devicePixelRatio || 1); W = c.width = Math.round(innerWidth * dpr); H = c.height = Math.round(innerHeight * dpr); }
+    function burst(x, y) { const c = pick(COL), c2 = Math.random() < .4 ? pick(COL) : c, kind = pick(["peony", "peony", "ring", "willow"]), n = kind === "ring" ? 64 : kind === "willow" ? 70 : 110, sp = Math.min(W, H) / 330, base = R(3.2, 5.2) * sp;
+      for (let i = 0; i < n && parts.length < 2600; i++) { const a = kind === "ring" ? i / n * 6.2832 : R(0, 6.2832), v = kind === "ring" ? base : kind === "willow" ? R(.3, 1) * base * .8 : R(.15, 1) * base;
+        parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: kind === "willow" ? R(2.2, 3.2) : R(1.1, 1.9), age: 0, c: i % 2 ? c : c2, g: kind === "willow" ? .9 : .6, k: kind === "willow" ? 1.4 : 2.2, w: R(1.4, 2.6) * dpr, tw: Math.random() < .25}); } }
+    function launch(x) { x = x == null ? R(.1, .9) * W : x; rk.push({x, y: H, tx: x + R(-.08, .08) * W, ty: R(.12, .5) * H, t: 0, d: R(.9, 1.4)}); }
+    function frame(ts) { if (!on) return; const dt = Math.min(.05, (ts - lt) / 1000 || .016); lt = ts; const el = (ts - t0) / 1000;
+      if (el < 44 && ts >= nextL) { const rate = el < 9 ? .16 : el < 25 ? .42 : .9, k = el < 9 ? 3 : 1; for (let i = 0; i < k; i++) launch(); nextL = ts + rate * 1000 * R(.6, 1.3); }
+      ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      for (let i = rk.length - 1; i >= 0; i--) { const r = rk[i]; r.t += dt / r.d; const e = 1 - Math.pow(1 - Math.min(1, r.t), 2), x = r.x + (r.tx - r.x) * e, y = H + (r.ty - H) * e;
+        ctx.fillStyle = "rgba(255,230,170,.95)"; ctx.beginPath(); ctx.arc(x, y, 2.2 * dpr, 0, 6.2832); ctx.fill();
+        if (parts.length < 2600) parts.push({x, y, vx: R(-.4, .4), vy: R(.2, 1), life: R(.3, .6), age: 0, c: [255, 190, 110], g: .3, k: 3, w: 1.2 * dpr});
+        if (r.t >= 1) { burst(x, y); rk.splice(i, 1); } }
+      for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.age += dt; if (p.age >= p.life) { parts.splice(i, 1); continue; }
+        const d = Math.exp(-p.k * dt); p.vx *= d; p.vy = p.vy * d + p.g * 60 * dt * dpr * .12; p.x += p.vx * dt * 60; p.y += p.vy * dt * 60;
+        const a = (1 - p.age / p.life) * (p.tw ? .55 + .45 * Math.sin(p.age * 40) : 1); ctx.fillStyle = "rgba(" + p.c[0] + "," + p.c[1] + "," + p.c[2] + "," + a.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.w * (.6 + .4 * a), 0, 6.2832); ctx.fill(); }
+      if (el > 44 && !parts.length && !rk.length) { stop(); return; } raf = requestAnimationFrame(frame); }
+    function start() { if (on || !ctx) return; on = true; parts = []; rk = []; t0 = lt = performance.now(); nextL = 0; ctx.clearRect(0, 0, W, H); for (let i = 0; i < 7; i++) setTimeout(() => on && launch((.08 + i * .14) * W), i * 90); raf = requestAnimationFrame(frame); }
+    function stop() { on = false; cancelAnimationFrame(raf); if (ctx) ctx.clearRect(0, 0, W, H); }
+    return {size, start, stop}; })();
+  addEventListener("pageshow", () => { clearTimeout(timer); tick(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearTimeout(timer); tick(); } });
+  tick();
+  return {item() { if (ph === "pill" || ph === "final") return {k: "Capodanno", raw: 1, t: 'Mancano <span class="tk-ny">' + pillTxt + "</span> al " + year, st: "Mancano " + pillTxt + " al " + year, h: "#home", c: "#ffd24a"}; if (ph === "boom" || ph === "after") return {k: "Buon anno", t: "Buon " + year + " da Ottica Vitali Chiavenna!", h: "#home", c: "#3dffb0"}; return null; }};
+})();
+document.addEventListener("ny-phase", () => { try { if (window.__D) ticker(window.__D); } catch (e) {} });
 const soon = D => { const sn = document.getElementById("sn"); if (!sn) return; const isD = x => /^\d{4}-\d{2}-\d{2}$/.test(x || ""), A = k => Array.isArray(D[k]) ? D[k].filter(x => x && typeof x === "object") : [], fx = d => new Date(d + "T12:00:00"),
     add = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }, tm = add(1), lim = add(14), it = [];
   const IC = {chiuso: '<path d="M32 6a26 26 0 100 52 26 26 0 000-52zM14 50L50 14"/>', orologio: '<circle cx="32" cy="32" r="26"/><path d="M32 16v17l11 7"/>', cal: '<rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 26h48M20 6v12M44 6v12"/>', post: '<path d="M10 14h44v30H30l-12 10V44h-8z"/>', news: '<path d="M12 10h34v44H12zM46 22h8v28a4 4 0 01-8 0M20 22h18M20 32h18M20 42h12"/>'};
@@ -1160,7 +1253,7 @@ const soon = D => { const sn = document.getElementById("sn"); if (!sn) return; c
   sn.hidden = false; try { vistaFit(); } catch (e) {} };
 fetch("content.json", {cache:"no-store"})
   .then(r => { if(!r.ok) throw 0; return r.json(); })
-  .then(D => { render(D); bloom(); reveal(); try { atmInit(D); } catch (e) {} try { soon(D); } catch (e) {} try { ticker(D); } catch (e) {} })
+  .then(D => { window.__D = D; render(D); bloom(); reveal(); try { atmInit(D); } catch (e) {} try { soon(D); } catch (e) {} try { ticker(D); } catch (e) {} })
   .catch(() => { render({}); bloom(); reveal(); try { atmInit({}); } catch (e) {} });
 
 /* battito: effetti brevi a turno e asincroni, nel colore originale di ciascun elemento */

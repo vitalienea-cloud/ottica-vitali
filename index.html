@@ -273,6 +273,26 @@ html[data-fx="off"] #vista img{transition:none}
 .ny-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:700px){.ny-pill{left:8px;transform:none;top:auto;bottom:calc(var(--tkh,51px) + 10px + env(safe-area-inset-bottom,0px));padding:6px 12px;gap:8px}.ny-pill b{font-size:1.05rem}.ny-pill .ny-l{font-size:.62rem}}
 @media (prefers-reduced-motion:reduce){.ny-n.pop,.ny-n.yr,.ny-g,.ny-g2,.ny-r.go,.ny-fl.go{animation:none}.ny-ov canvas{display:none}}
+
+/* finestrella "Scrivici": il messaggio si prepara qui e poi si apre WhatsApp con il testo pronto */
+.wc{position:fixed;z-index:25;right:132px;bottom:calc(16px + var(--tkh,0px) + 6px);width:min(340px,calc(100vw - 20px));background:rgba(8,14,34,.97);border:1.5px solid rgba(57,255,120,.75);border-radius:18px;box-shadow:0 0 28px rgba(57,255,120,.28),0 12px 40px rgba(0,0,0,.55);color:#eaffff;overflow:hidden}
+.wc[hidden]{display:none}
+.wc-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(100deg,rgba(57,255,120,.22),rgba(25,200,245,.12));border-bottom:1px solid rgba(57,255,120,.3)}
+.wc-h svg{flex:none;width:30px;height:30px;color:#39ff78}
+.wc-h b{display:block;font-size:1rem}.wc-h small{display:block;color:var(--mute,#9fb0c6);font-size:.74rem}
+.wc-x{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.wc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.wc-ch{display:flex;flex-wrap:wrap;gap:6px}
+.wc-ch button{border:1px solid rgba(25,200,245,.6);background:rgba(25,200,245,.1);color:#cfeeff;border-radius:999px;padding:5px 10px;font-size:.78rem;cursor:pointer;font-family:inherit}
+.wc-ch button:hover,.wc-ch button:focus-visible{background:rgba(25,200,245,.25);outline:none}
+.wc textarea,.wc input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#fff;padding:9px 11px;font:inherit;font-size:.95rem}
+.wc textarea{min-height:92px;resize:vertical}
+.wc textarea:focus,.wc input:focus{outline:2px solid #39ff78;outline-offset:0;border-color:transparent}
+.wc-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:800;font-size:1rem;color:#04210f;background:linear-gradient(100deg,#39ff78,#19e0a0);cursor:pointer;box-shadow:0 0 18px rgba(57,255,120,.45)}
+.wc-go:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.wc-n{margin:0;font-size:.72rem;line-height:1.35;color:var(--mute,#9fb0c6)}
+.wc-ok{margin:0;font-size:.85rem;color:#b8ffd0}.wc-ok a{color:#fff}
+@media (max-width:700px){.wc{right:10px;left:10px;width:auto;bottom:calc(var(--tkh,0px) + 12px + env(safe-area-inset-bottom,0px))}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;list-style:none}
 :root{--tkh:0px}
 html.has-tk{--tkh:57px}
@@ -515,6 +535,10 @@ section .wrap{position:relative}
 <small id="credit-meteo" hidden>Dati meteo: <a href="https://www.met.no/" rel="noopener">MET Norway</a> (CC BY 4.0)</small>
 </div></footer>
 
+<div class="wc" id="wc" role="dialog" aria-labelledby="wc-t" hidden><div class="wc-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M9 10c0 2.8 2.2 5 5 5l1.2-1.3-1.8-1-.8.7a3.6 3.6 0 0 1-1.5-1.5l.7-.8-1-1.8z" fill="currentColor" stroke="none"/></svg><div><b id="wc-t">Scrivi a Ottica Vitali</b><small>Ti rispondiamo su WhatsApp</small></div><button type="button" class="wc-x" aria-label="Chiudi">×</button></div>
+<form class="wc-b" id="wc-f" autocomplete="off"><div class="wc-ch" role="group" aria-label="Messaggi rapidi"><button type="button" data-t="Buongiorno, vorrei conoscere gli orari di apertura.">Orari</button><button type="button" data-t="Buongiorno, vorrei prenotare un esame della vista.">Esame della vista</button><button type="button" data-t="Buongiorno, vorrei sapere se i miei occhiali sono pronti per il ritiro.">Ritiro occhiali</button><button type="button" data-t="Buongiorno, vorrei informazioni sulle lenti a contatto.">Lenti a contatto</button></div>
+<label class="sr-only" for="wc-m">Il tuo messaggio</label><textarea id="wc-m" maxlength="600" placeholder="Scrivi qui il tuo messaggio…"></textarea><label class="sr-only" for="wc-nm">Il tuo nome (facoltativo)</label><input id="wc-nm" maxlength="60" placeholder="Il tuo nome (facoltativo)">
+<button type="submit" class="wc-go" id="wc-go" disabled>Invia su WhatsApp</button><p class="wc-n">Si aprirà WhatsApp con il messaggio già pronto: lo invii tu da lì. Questa finestra non salva né invia nulla.</p><p class="wc-ok" id="wc-ok" hidden></p></form></div>
 <dialog id="pd" aria-labelledby="pd-t"><div class="pd-in"><button class="pd-x" type="button" aria-label="Chiudi">×</button><div id="pd-b"></div></div></dialog>
 
 <div class="tk" id="tk" role="region" aria-label="Ultime notizie" hidden><span class="tk-l"><i aria-hidden="true"></i>Ottica Vitali Chiavenna</span><div class="tk-v" id="tk-v"><div class="tk-t" id="tk-t" aria-hidden="true"></div></div><ul class="sr-only" id="tk-sr"></ul><button type="button" class="tk-p" id="tk-p" aria-label="Metti in pausa le notizie scorrevoli" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></div>
@@ -1176,6 +1200,18 @@ const ticker = D => { const bar = document.getElementById("tk"), t = document.ge
 /* Capodanno: ultime 24 ore = pillola con ore:minuti:secondi (anche nella barra notizie); ultimi 60 secondi = numeri giganti al centro;
    allo scoccare della mezzanotte (Italia, UTC+1) fuochi d'artificio e "Buon <anno>". Prova: aggiungi ?capodanno=30 all'indirizzo
    (mancano 30 secondi), ?capodanno=-5 (5 secondi dopo), ?capodanno=7200 (2 ore). */
+
+(function () { const wa = document.querySelector('.wa a[href^="https://wa.me/"]'), box = document.getElementById("wc"); if (!wa || !box) return;
+  const NUM = "393738155967", f = document.getElementById("wc-f"), m = document.getElementById("wc-m"), nm = document.getElementById("wc-nm"), go = document.getElementById("wc-go"), ok = document.getElementById("wc-ok");
+  const open = () => { box.hidden = false; ok.hidden = true; m.focus(); }, close = () => { box.hidden = true; wa.focus({preventScroll: true}); };
+  wa.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); box.hidden ? open() : close(); });
+  box.querySelector(".wc-x").addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  document.addEventListener("click", e => { if (!box.hidden && !box.contains(e.target) && !wa.contains(e.target)) box.hidden = true; });
+  box.querySelectorAll(".wc-ch button").forEach(b => b.addEventListener("click", () => { m.value = b.dataset.t; go.disabled = false; m.focus(); }));
+  m.addEventListener("input", () => { go.disabled = !m.value.trim(); });
+  f.addEventListener("submit", e => { e.preventDefault(); const t = m.value.trim(); if (!t) return; const n = nm.value.trim(), txt = (n ? "Sono " + n + ". " : "") + t, url = "https://wa.me/" + NUM + "?text=" + encodeURIComponent(txt);
+    const w = window.open(url, "_blank", "noopener"); ok.hidden = false; ok.innerHTML = (w ? "Si è aperto WhatsApp: premi <b>Invia</b> per mandare il messaggio. " : "") + '<a href="' + url + '" target="_blank" rel="noopener">Non si è aperto? Tocca qui</a>'; m.value = ""; go.disabled = true; }); })();
 const NY = (() => {
   const q = new URLSearchParams(location.search).get("capodanno"), real = Date.now(), yr = new Date(real).getFullYear(), at = y => Date.parse(y + "-01-01T00:00:00+01:00"),
     tgt = real - at(yr) < 12 * 3600e3 ? at(yr) : at(yr + 1), year = tgt === at(yr) ? yr : yr + 1, sim = q !== null && q.trim() !== "" && Number.isFinite(+q) ? +q : null, off = sim === null ? 0 : tgt - real - sim * 1000,

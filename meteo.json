@@ -1,18 +1,18 @@
 {
-  "aggiornato": "2026-12-29T20:50:28Z",
+  "aggiornato": "2026-12-30T01:55:00Z",
   "cielo": "sereno",
-  "temp_c": 3.1,
+  "temp_c": 0.7,
   "vento_kmh": 2,
-  "simbolo": "fair_night",
+  "simbolo": "partlycloudy_night",
   "maloja": {
     "cielo": "sereno",
-    "temp_c": -2.5,
+    "temp_c": -3.4,
     "vento_kmh": 3,
-    "simbolo": "fair_night"
+    "simbolo": "partlycloudy_night"
   },
   "spluga": {
     "cielo": "sereno",
-    "temp_c": -4.4,
+    "temp_c": -5.7,
     "vento_kmh": 3,
     "simbolo": "fair_night"
   },

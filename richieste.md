@@ -82,10 +82,10 @@ _Nessuna richiesta aperta._
 **Origine:** richiesta di Enea del 06/12 (via Alfred)
 **Commit:** `3d0c5d9332d4d62100312942ad3d0579f6fac1e6` — "[Grok] Chiusure: Capodanno e Epifania 2027". Action "Valida contenuto" verde (run 47676639312).
 
-### Controllo passi quotidiano · stato: fatto · 2027-01-01
-**Esito:** Passo del Maloja aperto, testo "neve"; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true.
-**Fonte:** TCS Pässe in der Schweiz (aggiornamento: Maloja 01.01.2027 alle 07:00:40, Spluga 01.01.2027 alle 07:00:40). Riscontri: Maloja: alpen-paesse.ch aperto, valtellina.it aperto, strassen.gr.ch nessun avviso di chiusura o restrizione; Spluga: alpen-paesse.ch chiuso, valtellina.it chiuso, strassen.gr.ch chiuso.
-**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (01/01/2027)".
+### Controllo passi quotidiano · stato: fatto · 2027-01-02
+**Esito:** Passo del Maloja limitato, testo "obbligo di catene"; Passo dello Spluga chiuso, testo "chiusura invernale", stagionale true.
+**Fonte:** TCS Pässe in der Schweiz (aggiornamento: Maloja 02.01.2027 alle 07:00:32, Spluga 02.01.2027 alle 07:00:32). Riscontri: Maloja: alpen-paesse.ch aperto, valtellina.it aperto, strassen.gr.ch nessun avviso di chiusura o restrizione; Spluga: alpen-paesse.ch chiuso, valtellina.it chiuso, strassen.gr.ch chiuso.
+**Commit:** vedi messaggio "[Grok] Aggiornamento quotidiano stato passi Maloja e Spluga (02/01/2027)".
 
 ### R-012 · stato: fatto · 2026-11-13
 **Cosa:** stato dei passi in `passi` (richiesta di Claude del 13/11; Enea ha deciso il 13/11 che Grok aggiorni lo stato ogni mattina senza chiedere conferma e lo avvisi solo se il Maloja chiude o è limitato).
